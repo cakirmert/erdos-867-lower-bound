@@ -8,7 +8,7 @@ $$
 a(N)\ \ge\ \frac{151247}{276480}\,N-C.
 $$
 
-Thus $\liminf_{N\to\infty}a(N)/N\ge 0.5470449942\ldots$. The construction improves the $13/24=0.5416666\ldots$ lower bound of Don Coppersmith and Steven Phillips by $1487/276480$, or approximately **0.538 percentage points**. A short modification of their original table already gives $1757/3240$. The exact extremal density remains open. The stronger coefficient is a guarantee across all endpoints, with a fixed additive loss. A maximizer at a particular endpoint can be larger.
+Thus $\liminf_{N\to\infty}a(N)/N\ge 0.5470449942\ldots$. The construction improves the $13/24=0.5416666\ldots$ lower bound of Don Coppersmith and Steven Phillips by $1487/276480$, or approximately **0.538 percentage points**. A short modification of their original table already gives $1757/3240$. A separate finite calculation in the proof gives the explicit choice $C=90$. The exact extremal density remains open. The stronger coefficient is a guarantee across all endpoints, with a fixed additive loss. A maximizer at a particular endpoint can be larger.
 
 ## Background and proof
 
@@ -25,7 +25,7 @@ python3 verify.py elementary.json --expect 1757/3240
 python3 verify.py certificate.json --expect 151247/276480 --at 192 10000 100000
 ```
 
-The second command checks 41 interval and block-length combinations. It constructs sets of sizes 99, 5444 and 54686 at those three endpoints and checks their consecutive sums. The small-endpoint maxima are the subject of a separate pair of exhaustive searches. [Exact finite values, witnesses and search programs](https://gist.github.com/cakirmert/002ba580c447eb193f3c00d23d8d1525)
+The second command checks 41 interval and block-length combinations. It constructs sets of sizes 99, 5444 and 54686 at those three endpoints and checks their consecutive sums. Running the same command with `--at 1000000` constructs and checks a set of **547,018** integers. To reproduce the uniform additive constant, run `python3 finite_error.py`. The small-endpoint maxima are the subject of a separate pair of exhaustive searches. [Exact finite values, witnesses and search programs](https://gist.github.com/cakirmert/002ba580c447eb193f3c00d23d8d1525)
 
 ## Checking the formal proofs
 

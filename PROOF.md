@@ -74,3 +74,19 @@ Here is why only a bounded number of candidates are skipped, independently of $N
 For a fixed cut or skipped candidate, at most $k-1$ consecutive blocks of length $k$ straddle that position. Every block has only one sum. A parent consequently has at most $\sum_{k=2}^{K}(k-1)$ children. In a step from a skipped candidate $d$ to a child $z$, at least one summand exceeds $d$ and each other summand exceeds $\alpha N$, so $z>d+\alpha N$. All skipped candidates are at most $N$. Each chain therefore has bounded length, and tracing parents backwards ends at one of finitely many interval boundaries. Bounded branching and bounded depth give a constant upper bound on the total number of skipped candidates. Thus $|A_N|\ge |T_N|-O(1)$, proving both density statements.
 
 The formal proofs take an alternative route through the boundary step. They work first at multiples of a common scale, use aligned half-open intervals, bound four successive rounds of deletions, and pass to arbitrary endpoints by rounding down to the preceding multiple. Both the half-open endpoint convention and rounding change the count by at most a constant independent of $N$. The theorem for the stronger coefficient is `Erdos867.consecutive_sum_free_151247_276480`. [Formal proof](LowerBound.lean)
+
+## A numerical guarantee at every endpoint
+
+For the 28-interval table one may take **$C=90$**. Every summand exceeds $N/6$, so every skipped candidate exceeds $N/3$, and a witnessing block has at most five entries. The table has boundaries at $N/3$ and $N/2$.
+
+First count skipped candidates witnessed by a block meeting more than one interval. Suppose its first entry lies in interval $i$ and exactly $r$ of its $k$ terms lie in later intervals. For given $i,k,r$ there is at most one such consecutive block of the final set, since it must straddle the cut after interval $i$ with exactly $r$ terms to its right. If $a_i,a_{i+1}$ are the consecutive normalized left endpoints, the sum exceeds $((k-r)a_i+r a_{i+1})N$. Summing over the possibilities with this expression below $N$ gives at most 69 skipped candidates of this type. Only six of these triples $(i,k,r)$ can have sum at most $N/2$.
+
+A skipped candidate witnessed entirely inside one interval must straddle an earlier skipped point in that interval. A point above $N/2$ cannot have such a child, since both summands in its interval exceed $N/2$. For a skipped point between $N/3$ and $N/2$, its interval lies above $N/3$. Its only possible child is the sum of the two consecutive retained neighbors straddling it. This child exceeds $2N/3$ and cannot itself have a child. In particular every skipped point at most $N/2$ comes from a block meeting more than one interval. At most six secondary deletions are therefore possible, for a total of 75.
+
+Write $T_N$ for the candidate set before deletion and $d=151247/276480$. The rounding error $|T_N|-dN$ repeats with period 829440, because increasing $N$ by that amount moves every interval endpoint by a multiple of its period. Counting each residue class up to the two endpoints gives minimum $-2003867/138240$ over a full period, attained at $N=56042$. The script checks this finite count with integer arithmetic. It follows that
+
+$$
+a(N)\ge dN-\left(75+\frac{2003867}{138240}\right)> dN-90
+$$
+
+for every nonnegative integer $N$. The explicit constant follows from this counting argument and its finite enumeration. The main Lean theorem proves the same leading coefficient with a larger constant. [Uniform-error calculation](finite_error.py)

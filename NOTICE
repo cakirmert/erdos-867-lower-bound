@@ -1,0 +1,14 @@
+Erdős problem 867 lower-bound constructions
+Published by cakirmert, 2026. Prepared with OpenAI Codex.
+
+Elementary.lean and LowerBound.lean adapt the original Lean proof of the
+Coppersmith–Phillips 13/24 bound contributed by GitHub user Genbox to
+Left to Solve (https://github.com/lefttosolve2/open-math-agents/pull/1049).
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+The original notice is reproduced in third_party/LeftToSolve-NOTICE.txt.
+The files change the residue tables, their checking lemmas, the treatment
+of boundary deletions, and the final statements and constants.
+
+Formal problem definition: Copyright The Formal Conjectures Authors.
+The formal proofs, code and accompanying materials are distributed under
+the Apache License, Version 2.0. See LICENSE.

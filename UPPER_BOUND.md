@@ -88,4 +88,23 @@ The second inequality uses (1) and the third uses (2). For the claim using only 
 
 Finally take any even layer $J'$. The consecutive pairs among selected points in $J'/2$ give distinct forced holes in $J'$. Consequently the number of selected points in $J'\cup(J'/2)$ is at most the number of integers in $J'$, plus one, minus its unforced holes. Summing over the even layers gives $2N/3+O(\log N)$ before subtracting those holes. This proves the theorem.
 
+## Explicit error for finite ranges
+
+For every positive integer $N$, put $q=1+\lfloor\log_4 N\rfloor$. The proof gives the numerical bound
+
+$$
+|A|\le \frac{2035}{3072}N+76+4q.
+$$
+
+Trimming 100 from each end of one open interval loses at most 201 relative to its length as a count of integers. This remains a lower bound when the trimmed interval is empty. The two ranges for $y$ therefore contain at least $2L-402$ anchors. A nonempty range forces $y>500$, more than enough to separate the symbolic local positions, whose offsets have absolute value at most 31. The restricted range for $h$ contains at least $L/6-201$ integers, and both its anchors lie inside the respective trimmed ranges. Thus $2L-402\le6u+2m$ and $u\ge L/12-201/2$.
+
+After at most $q$ steps of the propagation inequality, the remaining layer is empty because $N/4^q<1$. This gives $m\le4w_{\mathrm{deep}}+8q$ and therefore
+
+$$
+U\ge\frac{L}{4}+\frac{u}{4}-\frac{201}{4}-2q
+\ge\frac{13L}{48}-\frac{603}{8}-2q.
+$$
+
+The final two-layer count uses at most $q$ pairs of layers. Each incurs at most one unit for the omitted pair sum and one for integer rounding. Combining $|A|\le 2N/3+2q-U$ with $603/8<76$ gives the stated bound. As an example, at $N=1{,}000{,}000$ the resulting integer upper bound is 662,550. The lower-bound constructor in this repository produces a valid set of 547,018 at that same endpoint.
+
 The comparison is with the published 1996 result. The upper argument and the checkers were developed with OpenAI Codex and Codex subagents. The four finite cases are kernel-checked in Lean. The general upper-bound theorem uses the mathematical counting proof above and is available for independent review.

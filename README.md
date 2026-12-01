@@ -1,4 +1,4 @@
-# A lower bound for Erdős problem 867
+# Bounds for Erdős problem 867
 
 Choose integers from $1$ through $N$ and put them in increasing order. The rule is that the sum of any two or more consecutive entries must lie outside the chosen set. For instance, $\{1,2,4,5\}$ works. Its consecutive sums of length at least two are $3,6,9,7,11,12$, none of which was chosen. Let $a(N)$ be the maximum possible size of such a set.
 
@@ -9,6 +9,10 @@ a(N)\ \ge\ \frac{151247}{276480}\,N-C.
 $$
 
 Thus $\liminf_{N\to\infty}a(N)/N\ge 0.5470449942\ldots$. The construction improves the $13/24=0.5416666\ldots$ lower bound of Don Coppersmith and Steven Phillips by $1487/276480$, or approximately **0.538 percentage points**. A short modification of their original table already gives $1757/3240$. A separate finite calculation in the proof gives the explicit choice $C=90$. The exact extremal density remains open. The stronger coefficient is a guarantee across all endpoints, with a fixed additive loss. A maximizer at a particular endpoint can be larger.
+
+## Upper bound
+
+The upper-bound draft gives $a(N)\le (2669/4032)N+7/3+4(1+\lfloor\log_4 N\rfloor)$ for each positive $N$. The leading coefficient is **66.1954%**, compared with about **66.47%** in Coppersmith and Phillips. Start with the four local implications and the shallow-layer count in the first note. The second note uses eight-term sums to strengthen the count on deeper layers, and the final note gives the endpoint constant. Python and C++ independently check 741,440 transitions. The four shallow implications have Lean certificates. The general counting proof is in prose. [Shallow-layer argument](UPPER_BOUND.md) · [Propagation proof and verification commands](PROPAGATION.md) · [Endpoint constant](ENDPOINTS.md) · [Lean certificates](UpperLocal.lean)
 
 ## Background and proof
 
@@ -29,7 +33,7 @@ The second command checks 41 interval and block-length combinations. It construc
 
 ## Checking the formal proofs
 
-Both Lean files give a theorem for every $N$ using the definition `Erdos867.ConsecutiveSumFree` from Formal Conjectures. The final `#print axioms` command in each file reports `propext`, `Classical.choice` and `Quot.sound`. The proofs were checked with Lean 4.33.1 and the dependency versions fixed by Formal Conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. [Formal Conjectures at the pinned revision](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)
+The two lower-bound Lean files give a theorem for every $N$ using the definition `Erdos867.ConsecutiveSumFree` from Formal Conjectures. The final `#print axioms` command in each file reports `propext`, `Classical.choice` and `Quot.sound`. The proofs were checked with Lean 4.33.1 and the dependency versions fixed by Formal Conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. [Formal Conjectures at the pinned revision](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)
 
 For a fresh Linux checkout with Git and Elan installed, start in this repository. The first dependency build may take time.
 

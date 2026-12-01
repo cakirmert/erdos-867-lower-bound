@@ -10,10 +10,6 @@ $$
 
 Thus $\liminf_{N\to\infty}a(N)/N\ge 0.5470449942\ldots$. The construction improves the $13/24=0.5416666\ldots$ lower bound of Don Coppersmith and Steven Phillips by $1487/276480$, or approximately **0.538 percentage points**. A short modification of their original table already gives $1757/3240$. A separate finite calculation in the proof gives the explicit choice $C=90$. The exact extremal density remains open. The stronger coefficient is a guarantee across all endpoints, with a fixed additive loss. A maximizer at a particular endpoint can be larger.
 
-## Does the maximum percentage converge?
-
-A separate proof draft establishes that $a(N)/N$ tends to a computable real number. It gives a finite approximation procedure for that limit. Determining its numerical value remains open. [Proof of convergence](DENSITY_LIMIT.md)
-
 ## Background and proof
 
 Erdős asked whether an admissible set could have at most $N/2+O(1)$ elements. Róbert Freud disproved that conjecture in 1993 with a construction of density $19/36$. Coppersmith and Phillips published their lower bound in 1996, along with an upper bound of $(2/3-1/512)N+O(\log N)$. This repository builds on their lower-bound construction. [Erdős problem 867 and bibliography](https://www.erdosproblems.com/867) · [Coppersmith and Phillips, *SIAM Journal on Discrete Mathematics* 9 (1996), 173–177](https://doi.org/10.1137/S0895480193244139)
@@ -47,6 +43,10 @@ lake build FormalConjectures/ErdosProblems/867.lean:olean
 lake env lean "$proof_dir/Elementary.lean"
 lake env lean "$proof_dir/LowerBound.lean"
 ```
+
+## Does the maximum percentage converge?
+
+A separate proof draft establishes that $a(N)/N$ tends to a computable real number. It also shows that interval-and-residue tables can approach this limit to arbitrary accuracy. Determining its numerical value remains open. [Proof of convergence and completeness](DENSITY_LIMIT.md)
 
 ## Credits and status
 

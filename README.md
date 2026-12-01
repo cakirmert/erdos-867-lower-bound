@@ -2,7 +2,9 @@
 
 Choose integers from $1$ through $N$ and put them in increasing order. The rule is that the sum of any two or more consecutive entries must lie outside the chosen set. For instance, $\{1,2,4,5\}$ works. Its consecutive sums of length at least two are $3,6,9,7,11,12$, none of which was chosen. Let $a(N)$ be the maximum possible size of such a set.
 
-**Theorem.** There is an absolute constant $C$ such that, for every positive integer $N$,
+The extended construction gives $a(N)\ge (630431243/1149603840)N-844$, with leading coefficient about **54.839%**. It produces a directly checked set of 548,121 elements at $N=1{,}000{,}000$. The certificate and boundary count use exact arithmetic. [Extended construction and reproduction](EXTENDED_CONSTRUCTION.md)
+
+**Earlier Lean-checked theorem.** There is an absolute constant $C$ such that, for every positive integer $N$,
 
 $$
 a(N)\ \ge\ \frac{151247}{276480}\,N-C.

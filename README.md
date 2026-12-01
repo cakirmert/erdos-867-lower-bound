@@ -12,7 +12,7 @@ Thus $\liminf_{N\to\infty}a(N)/N\ge 0.5470449942\ldots$. The construction improv
 
 ## Upper bound
 
-A companion argument gives $a(N)\le (2035/3072)N+O(\log N)$, with leading coefficient about **66.24%**. The Coppersmith–Phillips upper coefficient is about **66.47%**. The improvement uses block lengths two, three, four and six. Four finite implications have independent Python checks and Lean contradiction proofs. The general upper bound follows from the counting argument in the note. [Upper-bound proof](UPPER_BOUND.md) · [Symbolic checker](check_upper.py) · [Lean certificates for the four local cases](UpperLocal.lean)
+The upper-bound draft gives $a(N)\le (2669/4032)N+7/3+4(1+\lfloor\log_4 N\rfloor)$ for each positive $N$. The leading coefficient is **66.1954%**, compared with about **66.47%** in Coppersmith and Phillips. Start with the four local implications and the shallow-layer count in the first note. The second note uses eight-term sums to strengthen the count on deeper layers, and the final note gives the endpoint constant. Python and C++ independently check 741,440 transitions. The four shallow implications have Lean certificates. The general counting proof is in prose. [Shallow-layer argument](UPPER_BOUND.md) · [Propagation proof and verification commands](PROPAGATION.md) · [Endpoint constant](ENDPOINTS.md) · [Lean certificates](UpperLocal.lean)
 
 ## Background and proof
 

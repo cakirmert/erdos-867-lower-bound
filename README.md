@@ -44,6 +44,10 @@ lake env lean "$proof_dir/Elementary.lean"
 lake env lean "$proof_dir/LowerBound.lean"
 ```
 
+## Does the maximum percentage converge?
+
+A separate proof draft establishes that $a(N)/N$ tends to a computable real number. It also shows that interval-and-residue tables can approach this limit to arbitrary accuracy. Determining its numerical value remains open. [Proof of convergence and completeness](DENSITY_LIMIT.md)
+
 ## Credits and status
 
 The constructions grew out of Table 1 of Coppersmith and Phillips. The Lean files adapt Genbox’s Apache-licensed formalization of the classical $13/24$ bound, including its treatment of boundary deletions. The Formal Conjectures project supplies the problem definition. The source headers and notices preserve the upstream attribution. [Genbox’s original formalization](https://github.com/lefttosolve2/open-math-agents/pull/1049) · [License](LICENSE) · [Attribution](NOTICE)
